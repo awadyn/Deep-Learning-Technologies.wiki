@@ -63,9 +63,3 @@ Optimization within Recurrent Networks
   - The total gradient of the objective function is computed:
     - The gradient at every layer is computed with respect to every parameter
   - The model parameters are updated.
-
-Why is this cool
-
-The drawbacks
-
-The solutions
