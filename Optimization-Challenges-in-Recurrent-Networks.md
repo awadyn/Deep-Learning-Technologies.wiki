@@ -17,15 +17,23 @@ Vanishing and Exploding Gradients
 Solutions
 ---
 - Gradient clipping may be used to alleviate exploding gradients.
+  - One way is to clip the norm ||g|| of the gradient g.
 - Vanishing gradients remain a problem:
   - The value of the gradient of a long term interaction is much smaller than that of the gradient of a short term interaction.
   - It becomes difficult to learn long term interactions.
 - The problem of vanishing gradients may be alleviated through upgrading the recurrent network itself:
-  - leaky units
-    - self loops
-  - skip connections
-    - direct connections from past to present
+  - introducing leaky units:
+    - Leaky units are units with linear self connections:
+      - they self-update using some weight w
+    - If w is close to one, the units can sustain their values for a longer period of time.
+  - introducing skip connections:
+    - Skip connections are connections between units 2 or more time-steps away.
+    - The parameter values multiplied along these connections vanish more slowly than those multiplied along every connection in the sequence.
+      - This preserves the value of the gradient for longer.
   - removing connections
+    - This entails removing length-1 connections and replacing them with longer connections.
+    - This permits learning at multiple time-scales:
+      - different frequencies for different groups of units
     - remove connections in layer t-1 and replace them with t-n connections where n > 1
   - regularizing to encourage information flow
     - prevent the gradient from losing magnitude when it is back propagated
