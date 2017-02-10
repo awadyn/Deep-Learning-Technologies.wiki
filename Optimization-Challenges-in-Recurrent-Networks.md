@@ -21,6 +21,7 @@ Solutions
 - Vanishing gradients remain a problem:
   - The value of the gradient of a long term interaction is much smaller than that of the gradient of a short term interaction.
   - It becomes difficult to learn long term interactions.
+
 - The problem of vanishing gradients may be alleviated through upgrading the recurrent network itself:
   - introducing leaky units:
     - Leaky units are units with linear self connections:
@@ -40,8 +41,22 @@ Solutions
 - Or through remodeling the network:
   - Echo State Networks
     - learn only the output weights
-    - function becomes convex
+    - map arbitrary length sequence to a fixed length vector
+      - use linear predictor to learn the problem
+    - function we want to optimize becomes convex
     - no need for iteration
   - LSTM (Long Short Term Memory)
+    - A recurrent network with cells instead of units.
+    - A cell at time-step t hold some state s_t.
+    - The state holds the memory at this time-step:
+      - Only important memories must be kept.
+      - Each cell is connected to gates that control what parameter values must be sustained:
+        - input gate: what input features must be recorded
+        - forget gate: what part of the state itself must be recorded
+        - output gate: what output must be released
   - GRU (Gated Recurrent Unit)
+    - a single gating unit controls the forgetting factor and the decision to update the state unit
   - Explicit Memory
+    - memory networks
+      - have a set of memory cells that store explicit memory
+      - neural turing machine
