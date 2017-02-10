@@ -1,0 +1,39 @@
+Vanishing and Exploding Gradients
+---
+- To compute the gradient of the objective function in a recurrent network:
+  - the total gradient per T time-steps is computed as the sum of gradients
+  - each computed with respect to all parameters of the model
+- Modeling a sequence entails using past data to compute current operations.
+- This results in repeated multiplication of the same parameters.
+- In any mathematical scenario, such repeated multiplication can result in:
+  - values shrinking exponentially
+    - the values become too small to give any significant slope for a direction
+    - we cannot tell which direction the gradient should take next
+  - values expanding exponentially
+    - the values become too high
+    - any direction taken may catapult the parameters to a far region, losing training around the previous region
+- This provides a challenge for learning long term dependencies in a temporal sequence.
+
+Solutions
+---
+- Gradient clipping may be used to alleviate exploding gradients.
+- Vanishing gradients remain a problem:
+  - The value of the gradient of a long term interaction is much smaller than that of the gradient of a short term interaction.
+  - It becomes difficult to learn long term interactions.
+- The problem of vanishing gradients may be alleviated through upgrading the recurrent network itself:
+  - leaky units
+    - self loops
+  - skip connections
+    - direct connections from past to present
+  - removing connections
+    - remove connections in layer t-1 and replace them with t-n connections where n > 1
+  - regularizing to encourage information flow
+    - prevent the gradient from losing magnitude when it is back propagated
+- Or through remodeling the network:
+  - Echo State Networks
+    - learn only the output weights
+    - function becomes convex
+    - no need for iteration
+  - LSTM (Long Short Term Memory)
+  - GRU (Gated Recurrent Unit)
+  - Explicit Memory
