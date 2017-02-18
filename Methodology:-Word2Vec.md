@@ -1,0 +1,20 @@
+### About Word2Vec
+- It is a group of related models used to produce word embeddings.
+- The models are 2 layer neural networks.
+- Given a corpus of words:
+  - word2vec generates a multi-dimensional vector space out of this corpus
+  - For every word in the corpus of words, it generates a vector in the vector space.
+  - Words that share common context become vectors that share close proximity.
+- Two neural network models may be used to generate the multi-dimensional vector space of words:
+  - CBOW (continuous-bag-of-words)
+    - This model predicts the current word from the surrounding window of surrounding context words.
+  - continuous skip-gram
+    - This model predicts the surrounding window of context words from the current word.
+- Word2Vec model paramaters:
+  - goal of training algorithm
+    - maximize hierarchical softmax
+    - minimize negative sampling
+  - sub-sampling of frequent words
+  - dimensionality (optimal vector space dimensionality between 100 and 1000)
+  - context window
+    - defines how many words should be considered context words for every word
