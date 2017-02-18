@@ -1,5 +1,6 @@
 ### About Word2Vec
 - It is a group of related models used to produce word embeddings.
+- Word embeddings are vector representations of words.
 - The models are 2 layer neural networks.
 - Given a corpus of words:
   - word2vec generates a multi-dimensional vector space out of this corpus
