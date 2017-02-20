@@ -24,6 +24,21 @@
 - this cumulative distance is WMD: word mover's distance
 
 ***
+###WMD For Malware Classification
+- A document is a bag of words, each word having a frequency of occurrence.
+- In our application, a document is an assembly instruction file.
+  - A word is a single assembly instruction.
+  - Each assembly instruction has a frequency of occurrence.
+- In our training set, we have assembly instruction files representing 9 classes of malware.
+- We can take the following approach:
+  - For every class, use word2vec on all training instances to produce a vector space for that class of malware.
+  - In this vector space, assembly instructions in close proximity to one another have semantic similarities.
+    - In this application, such semantic similarities may be routines performed by the assembly instructions, or changes made by them, or data moved by them.
+  - For every test instance, use word2vec to produce a vector space for all word embeddings in that instance.
+  - Use word mover's distance to measure the distance between the words of this vector space and each of the 9 vector spaces representing our 9 classes of malware.
+  - The vector space having the least distance from the vector space of our test instance would probably be the vector space representing the correct class of malware for this test instance.
+
+***
 - WE NEED OUR ASSEMBLY 'WORDS' TO CARRY SOME SEMANTIC MEANING
 - OR TO BE PART OF SOME CONTEXTS
 - IDEA: abstract out registers that are simply used to temporary storage of values; these will add complexity and unique words for no reason
