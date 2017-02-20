@@ -11,3 +11,9 @@
   - In terms of classification, this may be used to decide whether the test instance belongs to the class that the training instance belongs to.
 
 ***
+- WE NEED OUR ASSEMBLY 'WORDS' TO CARRY SOME SEMANTIC MEANING
+- OR TO BE PART OF SOME CONTEXTS
+- IDEA: abstract out registers that are simply used to temporary storage of values; these will add complexity and unique words for no reason
+  - KEEP important registers
+    - like eax which stores the return values of funcs
+    - like the stack pointer and the instruction pointer
