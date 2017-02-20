@@ -11,6 +11,19 @@
   - In terms of classification, this may be used to decide whether the test instance belongs to the class that the training instance belongs to.
 
 ***
+###Word Mover's Distance
+- consider every assembly instruction file to be one document
+- consider every document to be a matrix of n vectors
+- consider every vector to be the word embedding of one word in the document, in this case, one assembly instruction
+- consider every vector d representing word w is a point in the n-1 space of word distributions of all n words in the document
+  - the entire word distribution for a document becomes a plane with many points, each representing a word
+- consider incorporating semantic similarity of word pairs into the document's distance metric
+  - consider the distance between two documents to be
+  - the minimum cumulative cost to move all words from one document to the other
+  - where the cost of moving one word from one document to another is the euclidian distance between the two words
+- this cumulative distance is WMD: word mover's distance
+
+***
 - WE NEED OUR ASSEMBLY 'WORDS' TO CARRY SOME SEMANTIC MEANING
 - OR TO BE PART OF SOME CONTEXTS
 - IDEA: abstract out registers that are simply used to temporary storage of values; these will add complexity and unique words for no reason
