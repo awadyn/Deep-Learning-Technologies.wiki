@@ -19,3 +19,9 @@ In all experiments, the test malware assembly file/files is used to feed the wor
   - for each test malware assembly file
     - for each malware class
       - find average distance between test malware assembly file and malware assembly files of this class
+### Experiment 2
+- Data Set: 18 malware assembly files (1 from each malware class)
+- leave-one-out cross validation
+  - for each test malware assembly file
+    - for each malware class
+      - find average distance between test malware assembly file and malware assembly files of this class
